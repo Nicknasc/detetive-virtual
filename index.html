@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111722">
+  <title>Detetive Virtual</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="casos.js" defer></script>
+  <script src="jogo.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <div class="limite barra">
+      <div class="marca"><span class="lupa" aria-hidden="true"></span> Detetive Virtual</div>
+      <span class="contador" id="placar">0 acertos</span>
+    </div>
+  </header>
+  <main class="limite">
+    <section class="introducao">
+      <h1>Detetive <em>Virtual</em></h1>
+      <p>Investigue mensagens do dia a dia. Leia as pistas e decida se cada mensagem é confiável ou suspeita.</p>
+    </section>
+
+    <section class="estacao" id="estacao" aria-labelledby="titulo-caso">
+      <aside class="arquivos" aria-label="Progresso da investigação">
+        <h2>Arquivos de investigação</h2>
+        <ol id="lista"></ol>
+      </aside>
+
+      <article class="caso">
+        <p class="rotulo" id="progresso"></p>
+        <h2 id="titulo-caso" tabindex="-1"></h2>
+        <div class="mensagem">
+          <div class="mensagem-topo">
+            <span class="canal" id="canal"></span>
+            <span id="remetente"></span>
+          </div>
+          <p id="texto"></p>
+        </div>
+        <div class="area-pista" id="area-pista">
+          <button type="button" class="botao-pista" id="botao-pista" aria-expanded="false" aria-controls="pista">Ver pista</button>
+          <p class="pista" id="pista" hidden></p>
+        </div>
+        <p class="pergunta">Qual é o seu veredito?</p>
+        <div class="acoes" id="acoes">
+          <button type="button" id="confiavel">Confiável</button>
+          <button type="button" id="suspeita">Suspeita</button>
+        </div>
+        <div class="retorno" id="retorno" role="status" aria-atomic="true"></div>
+        <button type="button" class="principal" id="avancar" hidden>Próximo caso <span aria-hidden="true">→</span></button>
+      </article>
+    </section>
+
+    <section class="resultado caso" id="resultado" aria-labelledby="titulo-resultado" hidden>
+      <p class="rotulo">Relatório final</p>
+      <h2 id="titulo-resultado" tabindex="-1">Investigação concluída</h2>
+      <p class="nota" id="nota"></p>
+      <ul id="resumo"></ul>
+      <button type="button" class="principal" id="reiniciar">Investigar novamente</button>
+    </section>
+
+    <footer>Todos os casos são fictícios.</footer>
+    <noscript>Ative o JavaScript do navegador para jogar.</noscript>
+  </main>
+</body>
+</html>
